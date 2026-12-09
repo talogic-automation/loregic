@@ -176,6 +176,16 @@ func TestValidateAcceptsAGeneratorWithoutATypeWhenItHasInput(t *testing.T) {
 	}
 }
 
+func TestValidateAnExecuteOnlyGeneratorNeedsACommandButNoType(t *testing.T) {
+	if err := Validate(settingsWith(Generator{ExecuteOnly: true, Prepare: "make docs", Output: "docs/x"})); err != nil {
+		t.Fatal(err)
+	}
+	err := Validate(settingsWith(Generator{ExecuteOnly: true, Output: "docs/x"}))
+	if err == nil || !strings.Contains(err.Error(), "generators[0].executeOnly needs prepare") {
+		t.Fatalf("err %v, want executeOnly without prepare refused", err)
+	}
+}
+
 func TestValidateAcceptsAStorybookFromAFolderOrAURL(t *testing.T) {
 	for _, source := range []string{"storybook-static", "https://ui.example.test/storybook/"} {
 		if err := Validate(settingsWith(Generator{Type: "storybook-docs", Source: source, Output: "docs/ui", Input: []string{"Components/"}})); err != nil {

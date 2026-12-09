@@ -44,11 +44,12 @@ export function kindsFor (generator: Generator): GeneratorKind[] {
 /** A generator's settings as form fields. */
 export function generatorToValues (generator: Generator): GeneratorFormValues {
   return {
-    kind:    kindOf(generator.type),
-    output:  generator.output,
-    reads:   generatorTypeOf(generator.type).usesSource === true ? generator.source ?? '' : (generator.input ?? []).join(', '),
-    command: generator.prepare ?? '',
-    title:   generator.title ?? '',
+    kind:        kindOf(generator.type),
+    output:      generator.output,
+    reads:       generatorTypeOf(generator.type).usesSource === true ? generator.source ?? '' : (generator.input ?? []).join(', '),
+    command:     generator.prepare ?? '',
+    title:       generator.title ?? '',
+    executeOnly: String(generator.executeOnly === true),
   }
 }
 
@@ -66,5 +67,6 @@ export function valuesToGenerator (values: GeneratorFormValues): Generator {
     ...generatorTypeOf(type).usesSource === true ? (reads === '' ? {} : { source: reads }) : (patterns.length > 0 ? { input: patterns } : {}),
     ...command !== '' && { prepare: command },
     ...title !== '' && { title },
+    ...values.executeOnly === 'true' && { executeOnly: true },
   }
 }

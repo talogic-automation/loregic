@@ -57,6 +57,9 @@ export function renderGeneratorFormPage (nonce: string, title: string): string {
     <p class="hint" id="commandHint"></p>
     <div class="error" data-error="command"></div>
 
+    <label><input type="checkbox" id="executeOnly" style="width:auto" /> Execute only</label>
+    <p class="hint">The command writes the pages into the output folder itself: LoreMaster runs it and copies nothing. What it reads is then not used.</p>
+
     <label for="title">Index page title</label>
     <input id="title" autocomplete="off" placeholder="(the default)" />
     <p class="hint">Leave empty for the default.</p>
@@ -81,6 +84,7 @@ export function renderGeneratorFormPage (nonce: string, title: string): string {
   function read () {
     const values = {};
     for (const name of FIELDS) { values[name] = $(name).value; }
+    values.executeOnly = String($('executeOnly').checked);
     return values;
   }
   function current () { return kinds.find(kind => kind.kind === $('kind').value); }
@@ -151,6 +155,7 @@ export function renderGeneratorFormPage (nonce: string, title: string): string {
         }
         const values = message.init.values;
         for (const name of FIELDS) { if (values[name] !== undefined) { $(name).value = values[name]; } }
+        $('executeOnly').checked = values.executeOnly === 'true';
         if (mode === 'edit') { select.disabled = true; touched = { output: true, reads: true }; }
         layout(false);
         break;

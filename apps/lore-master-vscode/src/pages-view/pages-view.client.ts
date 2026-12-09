@@ -296,7 +296,7 @@ ${reason.detail}`
     const item = new vscode.TreeItem(node.title, vscode.TreeItemCollapsibleState.None)
     item.description = 'no file any more'
     item.iconPath = new vscode.ThemeIcon('trash', new vscode.ThemeColor('list.warningForeground'))
-    item.tooltip = `${node.title}\nA page the sync made whose file is gone; prune moves it to the trash.${node.url ? `\n${node.url}` : ''}`
+    item.tooltip = `${node.title}\nA page the sync made whose file is gone; turn on "Trash pages whose file is gone" in the storage to move it to the trash on the next full sync.${node.url ? `\n${node.url}` : ''}`
     item.contextValue = 'loreMasterOrphan'
 
     return item

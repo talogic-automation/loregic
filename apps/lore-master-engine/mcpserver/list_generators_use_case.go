@@ -32,6 +32,8 @@ type configuredGenerator struct {
 	Output  string   `json:"output"`
 	Title   string   `json:"title,omitempty"`
 	Prepare string   `json:"prepare,omitempty"`
+	// ExecuteOnly says the command writes the pages itself and nothing is converted.
+	ExecuteOnly bool `json:"executeOnly,omitempty"`
 }
 
 type generatorsReport struct {
@@ -53,7 +55,7 @@ func listGeneratorsResult(workspaceRoot string) toolCallResult {
 		for _, generator := range loaded.Settings.Generators {
 			report.Configured = append(report.Configured, configuredGenerator{
 				Type: generator.Type, Input: generator.Input, Source: generator.Source,
-				Output: generator.Output, Title: generator.Title, Prepare: generator.Prepare,
+				Output: generator.Output, Title: generator.Title, Prepare: generator.Prepare, ExecuteOnly: generator.ExecuteOnly,
 			})
 		}
 	}

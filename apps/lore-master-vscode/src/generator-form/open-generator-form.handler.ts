@@ -41,7 +41,7 @@ export async function addGeneratorForm (deps: GeneratorsViewDeps): Promise<void>
     const settings = await readGeneratorSettings(deps.engine, folder)
     open(deps, folder, {
       mode:         'create',
-      values:       { kind: '', output: '', reads: '', command: '', title: '' },
+      values:       { kind: '', output: '', reads: '', command: '', title: '', executeOnly: 'false' },
       kinds:        allKinds(),
       takenOutputs: settings.generators.map(generator => generator.output),
     }, undefined)

@@ -24,12 +24,15 @@ export function validateGeneratorForm (values: GeneratorFormValues, kinds: reado
     errors.output = `Another generator already writes to ${folder}. Each generator needs a folder of its own.`
   }
 
-  if (kind.readsRequired && values.reads.trim() === '') {
+  const executeOnly = values.executeOnly === 'true'
+  if (!executeOnly && kind.readsRequired && values.reads.trim() === '') {
     errors.reads = kind.readsSource
       ? 'Name the Storybook: a URL or a build folder.'
       : 'Name what to read: the files or folder the command writes.'
   }
-  if (kind.command === 'required' && values.command.trim() === '') {
+  if (executeOnly && values.command.trim() === '') {
+    errors.command = 'Name the command that writes the pages into the output folder.'
+  } else if (kind.command === 'required' && values.command.trim() === '') {
     errors.command = 'Name the command that writes the files to read.'
   }
 

@@ -61,12 +61,25 @@ describe('outputToValues', () => {
     expect(values).toMatchObject({ direction: 'to-platform', mermaidMode: 'image', linkMode: 'title', titleCollision: 'fail', ignore: '' })
   })
 
+  it('shows prune as a switch that is off unless the storage turns it on', () => {
+    expect(outputToValues(description, confluence, settings).prune).toBe('false')
+    expect(outputToValues(description, { ...confluence, prune: true }, settings).prune).toBe('true')
+  })
+
   it('shows the list settings of an output as comma separated text', () => {
     expect(outputToValues(description, { ...confluence, include: ['keep.md', 'docs/'], exclude: ['tmp/'] }, settings)).toMatchObject({ include: 'keep.md, docs/', exclude: 'tmp/' })
   })
 })
 
 describe('valuesToOutput', () => {
+  it('stores prune as a boolean and leaves it out when off', () => {
+    const on = valuesToOutput(description, { ...outputToValues(description, confluence, settings), prune: 'true' }, confluence)
+    const off = valuesToOutput(description, { ...outputToValues(description, confluence, settings), prune: 'false' }, { ...confluence, prune: true })
+
+    expect(on.prune).toBe(true)
+    expect('prune' in off).toBe(false)
+  })
+
   it('changes the space and parent of an existing storage and keeps what the form does not show', () => {
     const base: Output = { ...confluence, content: [{ type: 'markdown', roots: ['docs'], template: 'wiki' }, { type: 'openapi', roots: ['api'], template: 'default' }] }
     const values = { ...outputToValues(description, base, settings), space: 'OPS', parentPageId: '456', roots: 'docs, more', excludes: 'tmp/' }

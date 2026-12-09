@@ -2,7 +2,7 @@ import { allKinds } from './generator-form-values.mapper'
 import { validateGeneratorForm } from './generator-form.validator'
 
 const kinds = allKinds()
-const base = { kind: 'go-docs', output: 'docs/api', reads: '', command: '', title: '' }
+const base = { kind: 'go-docs', output: 'docs/api', reads: '', command: '', title: '', executeOnly: 'false' }
 
 describe('validateGeneratorForm', () => {
   it('accepts a complete generator and one that reads the default', () => {

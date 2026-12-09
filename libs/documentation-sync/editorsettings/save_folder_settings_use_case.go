@@ -141,6 +141,7 @@ func minimalOutputs(outputs []workspacesettings.Output, inherited map[string]str
 			LinkMode:       unlessEffective(output.LinkMode, inherited[keyDefaultsLink], builtinDefaults[keyDefaultsLink]),
 			TitleCollision: unlessEffective(output.TitleCollision, inherited[keyDefaultsCollide], builtinDefaults[keyDefaultsCollide]),
 			BaseURL:        output.BaseURL,
+			Prune:          output.Prune,
 		}
 		if width := workspacesettings.NormalizeCSSLength(output.MermaidMaxWidth); width != workspacesettings.DefaultMermaidMaxWidth {
 			wire.MermaidMaxWidth = workspacesettings.CSSLength(width)
@@ -189,7 +190,7 @@ func isDefaultContent(content []workspacesettings.Content) bool {
 func generatorsToWire(generators []workspacesettings.Generator) []generatorWire {
 	wires := make([]generatorWire, len(generators))
 	for i, generator := range generators {
-		wires[i] = generatorWire{Type: generator.Type, Input: generator.Input, Source: generator.Source, Output: generator.Output, Title: generator.Title, Prepare: generator.Prepare}
+		wires[i] = generatorWire{Type: generator.Type, Input: generator.Input, Source: generator.Source, Output: generator.Output, Title: generator.Title, Prepare: generator.Prepare, ExecuteOnly: generator.ExecuteOnly}
 	}
 
 	return wires

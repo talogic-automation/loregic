@@ -180,23 +180,27 @@ export interface Output {
   /** How the storage's pages are laid out: a built-in's name, a workspace path or (confluence)
    *  a page id or address; absent is the default layout. */
   template?:        string
+  /** Confluence: a full sync moves the pages it made whose file is gone to the trash; absent means off. */
+  prune?:           boolean
 }
 
 /** One generator of the loreMaster.generators setting: what it reads and the folder it writes its pages to. */
 export interface Generator {
   /** test-results (JUnit XML); other types are reserved. */
-  type:     string
+  type:         string
   /** Gitignore-style patterns selecting what to read; absent means the type's default. */
-  input?:   string[]
+  input?:       string[]
   /** Where a generator reads from when that is not a set of files: a URL, or a workspace-relative
    *  folder (storybook-docs: a Storybook's build). */
-  source?:  string
+  source?:      string
   /** Workspace-relative folder the pages are written to. */
-  output:   string
-  title?:   string
+  output:       string
+  title?:       string
   /** A shell command that produces what the generator reads (a build, a test run); it runs only
    *  when a run asks for it. */
-  prepare?: string
+  prepare?:     string
+  /** Only run `prepare`: the command writes the pages into `output` itself, nothing is copied. */
+  executeOnly?: boolean
 }
 
 export interface Settings {
