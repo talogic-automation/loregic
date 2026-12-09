@@ -84,6 +84,14 @@ func run(ctx context.Context, workspaceRoot string, index int, generator workspa
 		entry.Prepared = true
 	}
 	spec := generatedfile.Spec{Type: generator.Type, Input: generator.Input, Source: generator.Source, Output: generator.Output, Title: generator.Title}
+	// Execute only: the command is the whole generator. Without approval to run it, the pages are
+	// left as the last run wrote them.
+	if generator.ExecuteOnly {
+		if !entry.Prepared {
+			entry.Warnings = append(entry.Warnings, "the command did not run (it runs only when prepare commands are allowed); the pages in "+generator.Output+" were left as they are")
+		}
+		return runInPlace(ctx, workspaceRoot, spec, entry)
+	}
 	// The command already wrote the pages where they are wanted: nothing to import or copy.
 	if (spec.Type == "" || spec.Type == "markdown-docs") && markdowndocs.IsInPlace(spec) {
 		return runInPlace(ctx, workspaceRoot, spec, entry)

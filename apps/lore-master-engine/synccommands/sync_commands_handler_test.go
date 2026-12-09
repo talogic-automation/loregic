@@ -244,6 +244,42 @@ func TestPlanExecuteThenNothingToDo(t *testing.T) {
 	}
 }
 
+func TestTheStoragePruneSettingTrashesPagesWhoseFileIsGone(t *testing.T) {
+	w := newWorld(t, nil)
+	first, err := w.plan()
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.execute(first.PlanID)
+	if err := os.Remove(filepath.Join(w.root, "readme.guide.deep.md")); err != nil {
+		t.Fatal(err)
+	}
+
+	outcomeOfOrphan := func() string {
+		t.Helper()
+		plan, err := w.plan()
+		if err != nil || plan.Counts["orphan"] != 1 {
+			t.Fatalf("%+v %v", plan.Counts, err)
+		}
+		for _, page := range w.execute(plan.PlanID).Pages {
+			if page.Planned == "orphan" {
+				return page.Outcome
+			}
+		}
+		t.Fatal("the orphan is not in the report")
+
+		return ""
+	}
+	if outcome := outcomeOfOrphan(); outcome != "reported" {
+		t.Fatalf("without the setting the orphan is %q, want only reported", outcome)
+	}
+
+	w.settings(strings.ReplaceAll(strings.ReplaceAll(settings, "%PARENT%", w.parent), "    titlePrefix: ENG\n", "    titlePrefix: ENG\n    prune: true\n"))
+	if outcome := outcomeOfOrphan(); outcome != "trashed" {
+		t.Fatalf("with prune set on the storage the orphan is %q, want trashed", outcome)
+	}
+}
+
 // held holds the guide's creation until the request is cancelled; the call then
 // completes, as an HTTP request already sent would.
 type held struct {

@@ -1287,6 +1287,11 @@
                 ],
                 "markdownDescription": "What to do when an unsynced file's title already exists. Empty uses `loreMaster.defaults.titleCollision`."
               },
+              "prune": {
+                "type": "boolean",
+                "default": false,
+                "markdownDescription": "Confluence: on a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off (the default) only reports them. Pages a person made are never touched."
+              },
               "linkMode": {
                 "type": "string",
                 "enum": [
@@ -1398,6 +1403,11 @@
               "prepare": {
                 "type": "string",
                 "markdownDescription": "A shell command that produces what this generator reads (a build, a test run), run in the workspace folder. It runs only when you ask: the **Run generators** command (see `loreMaster.runPrepareSteps`), or `lore-master-engine generate --prepare` on CI. Leave empty when the files already exist."
+              },
+              "executeOnly": {
+                "type": "boolean",
+                "default": false,
+                "markdownDescription": "Only run `prepare`: the command writes the Markdown into `output` itself, so LoreMaster reads, converts and copies nothing. Needs `prepare`; `type` and `input` are not used. The command still runs only when prepare commands are allowed."
               }
             }
           },

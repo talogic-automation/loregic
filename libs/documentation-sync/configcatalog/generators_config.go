@@ -23,6 +23,10 @@ func generatorFields() []Field {
 			Key: "prepare", Label: "Prepare command", Type: FieldText, Advanced: true,
 			Help: "A shell command that produces what the generator reads (a build, a test run). It runs only when a run asks for it, never on its own.",
 		},
+		{
+			Key: "executeOnly", Label: "Execute only", Type: FieldBool, Default: "false",
+			Help: "Only run the prepare command: it writes the Markdown into the output folder itself, so nothing is read or copied. Needs a prepare command.",
+		},
 	}
 }
 

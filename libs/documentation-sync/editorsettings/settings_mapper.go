@@ -27,6 +27,7 @@ type outputWire struct {
 	Include        []string      `json:"include,omitempty"`
 	Exclude        []string      `json:"exclude,omitempty"`
 	Template       string        `json:"template,omitempty"`
+	Prune          bool          `json:"prune,omitempty"`
 }
 
 type contentWire struct {
@@ -43,6 +44,7 @@ type generatorWire struct {
 	Output  string   `json:"output,omitempty"`
 	Title   string   `json:"title,omitempty"`
 	Prepare string   `json:"prepare,omitempty"`
+	ExecuteOnly bool `json:"executeOnly,omitempty"`
 }
 
 // toSettings turns the merged keys into settings. The user-level defaults
@@ -84,7 +86,7 @@ func toSettings(values map[string]merged) (workspacesettings.Settings, error) {
 			Name: wire.Name, Platform: wire.Platform, BaseURL: wire.BaseURL, Space: wire.Space, ParentPageID: wire.ParentPageID,
 			TitlePrefix: wire.TitlePrefix, Direction: wire.Direction, MermaidMode: wire.MermaidMode, MermaidMaxWidth: string(wire.MermaidMaxWidth),
 			TitleCollision: wire.TitleCollision, LinkMode: wire.LinkMode, Repo: wire.Repo, Branch: wire.Branch,
-			Path: wire.Path, Include: wire.Include, Exclude: wire.Exclude, Template: wire.Template,
+			Path: wire.Path, Include: wire.Include, Exclude: wire.Exclude, Template: wire.Template, Prune: wire.Prune,
 		}
 		for _, content := range wire.Content {
 			output.Content = append(output.Content, workspacesettings.Content{
@@ -108,6 +110,7 @@ func toSettings(values map[string]merged) (workspacesettings.Settings, error) {
 	for _, generator := range generators {
 		settings.Generators = append(settings.Generators, workspacesettings.Generator{
 			Type: generator.Type, Input: generator.Input, Source: generator.Source, Output: generator.Output, Title: generator.Title, Prepare: generator.Prepare,
+			ExecuteOnly: generator.ExecuteOnly,
 		})
 	}
 

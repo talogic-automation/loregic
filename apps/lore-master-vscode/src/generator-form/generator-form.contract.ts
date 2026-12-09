@@ -1,15 +1,17 @@
 /** Every field of a generator as the form holds it: all text, so an empty field is simply ''. */
 export interface GeneratorFormValues {
   /** Which kind of generator: its type, `recognise` for one identified from its output, '' while unchosen. */
-  kind:    string
+  kind:        string
   /** The folder the pages go to. */
-  output:  string
+  output:      string
   /** What it reads: a Storybook URL or folder, or file patterns separated by commas. */
-  reads:   string
+  reads:       string
   /** The command that produces what it reads (`prepare`). */
-  command: string
+  command:     string
   /** The title of the index page; '' is the default. */
-  title:   string
+  title:       string
+  /** 'true' when the command writes the pages itself and nothing is read or copied (`executeOnly`). */
+  executeOnly: string
 }
 
 /** A kind of generator as the form offers it. */

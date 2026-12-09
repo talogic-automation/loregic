@@ -38,6 +38,9 @@ type Generator struct {
 	// Prepare is an optional shell command that produces what the generator reads (a build, a
 	// test run). It runs only when a run asks for it, never on its own.
 	Prepare string `json:"prepare,omitempty"`
+	// ExecuteOnly makes the generator only run Prepare: the command itself writes the Markdown
+	// into Output, so nothing is read, converted or copied. Prepare is then required.
+	ExecuteOnly bool `json:"executeOnly,omitempty"`
 }
 
 // Output is one place the lore goes.
@@ -83,6 +86,9 @@ type Output struct {
 	// Template is how this output's pages are laid out: a built-in's name, a path in the
 	// workspace or (confluence) a page id or address. Empty is the default layout.
 	Template string `json:"template,omitempty"`
+	// Prune moves the pages this sync made whose file is gone to the platform's trash on every
+	// full sync. False (the default) only reports them.
+	Prune bool `json:"prune,omitempty"`
 }
 
 // Content is one source feeding an output.

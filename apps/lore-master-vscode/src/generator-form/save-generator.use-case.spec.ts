@@ -37,7 +37,7 @@ function engine (settings: Settings, refuse?: string): { requests: EngineClient,
 }
 
 const settings = (generators: Generator[], roots = ['docs']): Settings => ({ version: 1, outputs: [storage(roots)], generators })
-const form = { kind: 'go-docs', output: 'docs/api', reads: 'libs/, apps/', command: '', title: '' }
+const form = { kind: 'go-docs', output: 'docs/api', reads: 'libs/, apps/', command: '', title: '', executeOnly: 'false' }
 
 describe('saveGenerator', () => {
   it('adds a generator and says where it went', async () => {

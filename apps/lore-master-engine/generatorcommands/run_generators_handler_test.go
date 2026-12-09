@@ -351,6 +351,36 @@ func TestRunRecognisesTheFormatOfAGeneratorWithoutAType(t *testing.T) {
 	}
 }
 
+const executeOnlySettingsYAML = `version: 1
+generators:
+  - type: test-results
+    input: [reports/]
+    output: docs
+    prepare: cd docs && echo Built> page.md
+    executeOnly: true
+`
+
+func TestAnExecuteOnlyGeneratorRunsItsCommandAndCopiesNothing(t *testing.T) {
+	root := t.TempDir()
+	write(t, root, map[string]string{settingsFixture: executeOnlySettingsYAML, "reports/junit.xml": junit, "docs/old.md": "# Old\n"})
+	conn := connect(t)
+
+	without := callPrepare(t, conn, root, false)
+	if without.Runs[0].Prepared || len(without.Runs[0].Warnings) == 0 || !slices.Equal(without.Runs[0].Unchanged, []string{"docs/old.md"}) {
+		t.Fatalf("run %+v, want the command not run, a warning and the old page reported", without.Runs[0])
+	}
+
+	with := callPrepare(t, conn, root, true)
+	run := with.Runs[0]
+	if !run.Prepared || run.Error != "" || len(run.Written) != 0 || !slices.Equal(run.Unchanged, []string{"docs/old.md", "docs/page.md"}) {
+		t.Fatalf("run %+v, want the command run and its page reported in place", run)
+	}
+	entries, _ := os.ReadDir(filepath.Join(root, "docs"))
+	if len(entries) != 2 {
+		t.Fatalf("the test report was converted or copied: %v", entries)
+	}
+}
+
 const inPlaceSettingsYAML = `version: 1
 generators:
   - type: markdown-docs

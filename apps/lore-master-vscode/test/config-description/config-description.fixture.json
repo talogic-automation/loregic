@@ -186,6 +186,14 @@
           "advanced": true
         },
         {
+          "key": "prune",
+          "label": "Trash pages whose file is gone",
+          "help": "On a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off: they are only reported. Pages a person made are never touched.",
+          "type": "bool",
+          "default": "false",
+          "advanced": true
+        },
+        {
           "key": "titleCollision",
           "label": "Title already exists",
           "help": "What to do when an unsynced file's title already exists on the platform.",
@@ -513,6 +521,13 @@
       "help": "A shell command that produces what the generator reads (a build, a test run). It runs only when a run asks for it, never on its own.",
       "type": "text",
       "advanced": true
+    },
+    {
+      "key": "executeOnly",
+      "label": "Execute only",
+      "help": "Only run the prepare command: it writes the Markdown into the output folder itself, so nothing is read or copied. Needs a prepare command.",
+      "type": "bool",
+      "default": "false"
     }
   ],
   "sections": [
