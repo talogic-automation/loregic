@@ -28,7 +28,8 @@ describe('the generator form values', () => {
   it('reads a generator back into the form, and offers only its own kind to edit', () => {
     const generator = { type: 'storybook-docs', output: 'docs/storybook', source: 'https://sb.example', prepare: 'npm run sb', title: 'UI' }
 
-    expect(generatorToValues(generator)).toEqual({ kind: 'storybook-docs', output: 'docs/storybook', reads: 'https://sb.example', command: 'npm run sb', title: 'UI' })
+    expect(generatorToValues(generator)).toEqual({ kind: 'storybook-docs', output: 'docs/storybook', reads: 'https://sb.example', command: 'npm run sb', title: 'UI', executeOnly: 'false' })
+    expect(generatorToValues({ ...generator, executeOnly: true }).executeOnly).toBe('true')
     expect(generatorToValues({ type: 'go-docs', output: 'docs/api', input: ['a/', 'b/'] }).reads).toBe('a/, b/')
     expect(kindsFor(generator).map(kind => kind.kind)).toEqual(['storybook-docs'])
   })

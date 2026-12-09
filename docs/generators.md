@@ -433,6 +433,20 @@ A command that fails is that generator's error (with the tail of its output) and
 does not run, so pages built from stale artifacts are not written; the others still run. `generate`
 exits 1 in that case, which fails the pipeline step.
 
+### Execute only
+
+When your own tool already writes the Markdown into the synced folder, set `executeOnly`. The
+generator then only runs `prepare`: LoreMaster reads, converts and copies nothing, and reports the
+Markdown it finds in `output`. `prepare` is required; `type` and `input` are not used.
+
+```jsonc
+{ "executeOnly": true, "prepare": "node ./tools/write-docs.mjs", "output": "docs/generated" }
+```
+
+The command keeps the approval rules in the table above. When a run does not allow it (watch mode,
+`never`, no `--prepare`), the command does not run, the pages stay as they are and the run warns.
+In VS Code, tick **Execute only** in the generator form.
+
 ## Rules the generator keeps
 
 - Every generated page carries `generated: <type>` in its `<!-- lore-master -->` annotation.

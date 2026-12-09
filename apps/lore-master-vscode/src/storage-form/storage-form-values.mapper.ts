@@ -45,7 +45,7 @@ function text (value: unknown): string {
   if (Array.isArray(value)) {
     return value.join(', ')
   }
-  if (typeof value === 'number') {
+  if (typeof value === 'number' || typeof value === 'boolean') {
     return String(value)
   }
 
@@ -94,13 +94,23 @@ function assign (output: Record2, field: FieldDescriptor, value: string): void {
 
     return
   }
+  if (field.type === 'bool') {
+    // The engine wants a boolean, and an absent one is off.
+    if (value.trim() === 'true') {
+      output[field.key] = true
+    } else {
+      delete output[field.key]
+    }
+
+    return
+  }
   output[field.key] = value.trim()
 }
 
 /** Empties a setting that belongs to another platform than the chosen one. */
 function clear (output: Record2, key: string, description: ConfigDescription): void {
   const field = [...description.outputFields, ...description.platforms.flatMap(platform => platform.fields)].find(each => each.key === key)
-  if (field?.type === 'list' || field?.type === 'number') {
+  if (field?.type === 'list' || field?.type === 'number' || field?.type === 'bool') {
     delete output[key]
   } else {
     // A choice goes back to its default: the engine wants a valid direction even on a site.

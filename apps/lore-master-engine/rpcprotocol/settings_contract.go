@@ -59,6 +59,8 @@ type Generator struct {
 	// Prepare is the shell command that produces what the generator reads; it runs only when a
 	// generators/run asks for it.
 	Prepare string `json:"prepare,omitempty"`
+	// ExecuteOnly makes the generator only run Prepare, which writes the pages itself.
+	ExecuteOnly bool `json:"executeOnly,omitempty"`
 }
 
 // Output is one place the lore goes.
@@ -95,6 +97,8 @@ type Output struct {
 	// Template is the layout of the output's pages: a built-in's name, a workspace path or, for
 	// Confluence, a page id or address; empty is the default.
 	Template string `json:"template,omitempty"`
+	// Prune moves the pages a full sync made whose file is gone to the trash; false only reports them.
+	Prune bool `json:"prune,omitempty"`
 }
 
 // Content is one kind of lore an output syncs.

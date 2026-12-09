@@ -71,7 +71,8 @@ func ExecuteSync(sessions *sessionlifecycle.Store, plans *PlanStore, renderTimeo
 		report := syncexecution.ExecutePlan(ctx, platform, syncexecution.ExecuteInput{
 			Plan: stored.plan, Prepared: stored.prepared, Output: stored.output, Space: stored.space,
 			Read: fileReader(stored.root), Renderer: renderer,
-			Options:  syncexecution.Options{Force: params.Force, Prune: params.Prune},
+			// The storage's own prune setting, or a request for this one run.
+			Options:  syncexecution.Options{Force: params.Force, Prune: params.Prune || stored.output.Prune},
 			Progress: hostbridge.Progress(ctx, call.Editor, stored.id),
 		})
 		before := syncjournal.CaptureFiles(stored.root, syncexecution.WriteTargets(report, stored.state))

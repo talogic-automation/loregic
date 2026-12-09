@@ -44,11 +44,12 @@ export async function saveGenerator (deps: SaveGeneratorDeps, values: GeneratorF
     } else {
       index = deps.index
       await updateGenerator(deps.engine, deps.workspaceRoot, index, {
-        output:  generator.output,
-        input:   generator.source === undefined ? parseList(values.reads) : [],
-        source:  generator.source ?? '',
-        title:   generator.title ?? '',
-        prepare: generator.prepare ?? '',
+        output:      generator.output,
+        input:       generator.source === undefined ? parseList(values.reads) : [],
+        source:      generator.source ?? '',
+        title:       generator.title ?? '',
+        prepare:     generator.prepare ?? '',
+        executeOnly: generator.executeOnly === true,
       })
     }
     const notSynced = isFolderSynced(generator.output, settings.outputs)

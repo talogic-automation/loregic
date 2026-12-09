@@ -48,7 +48,7 @@ lore-master-engine version
 - `rollback` undoes a sync, see [Undo a sync](#undo-a-sync).
 - `sync` plans each output. **Without `--yes` it only shows the plan.** `--generate` runs the
   generators first; `--force` overwrites pages edited on the platform; `--rewrite` writes every page again even when nothing changed (with `--scope` for a few); `--prune` trashes pages
-  whose file is gone.
+  whose file is gone, for this run (a storage with `prune: true` always does).
 
 - `pages build`, `pages publish` and `pages check` also take a `github-wiki` output; see
   [GitHub wiki](github-wiki.md).

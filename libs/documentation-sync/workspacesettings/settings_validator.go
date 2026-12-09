@@ -233,7 +233,9 @@ func validateGenerators(add func(string, ...any), generators []Generator) {
 	for i, generator := range generators {
 		at := fmt.Sprintf("generators[%d]", i)
 		switch {
-		case generator.Type == "" && len(generator.Input) == 0 && strings.TrimSpace(generator.Source) == "":
+		case generator.ExecuteOnly && strings.TrimSpace(generator.Prepare) == "":
+			add("%s.executeOnly needs prepare: the command that writes the pages into the output folder", at)
+		case generator.Type == "" && !generator.ExecuteOnly && len(generator.Input) == 0 && strings.TrimSpace(generator.Source) == "":
 			add("%s has no type and nothing to recognise it from; set type, or give input (the files the command writes) or source", at)
 		case generator.Type != "":
 			choose(add, at+".type", generator.Type, BuiltGeneratorTypes, reservedGenerators)

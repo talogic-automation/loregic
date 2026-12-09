@@ -3,6 +3,7 @@ package loremaster.outputs
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import loremaster.configdescription.ConfigDescription
+import loremaster.configdescription.FIELD_BOOL
 import loremaster.configdescription.FIELD_CHOICE
 import loremaster.configdescription.FIELD_LIST
 import loremaster.configdescription.FIELD_NUMBER
@@ -45,7 +46,7 @@ fun blankOutput(description: ConfigDescription, platform: PlatformDescriptor): J
     addProperty("platform", platform.id)
     for (field in allFields(description)) {
         when {
-            field.type == FIELD_LIST || field.type == FIELD_NUMBER || field.key == "name" -> Unit
+            field.type == FIELD_LIST || field.type == FIELD_NUMBER || field.type == FIELD_BOOL || field.key == "name" -> Unit
             field.type == FIELD_CHOICE -> addProperty(field.key, field.default)
             else -> addProperty(field.key, "")
         }
@@ -77,6 +78,10 @@ fun outputFrom(description: ConfigDescription, platform: PlatformDescriptor, val
             // The engine wants a number or nothing, never text.
             output.remove(field.key)
             text.toIntOrNull()?.let { output.addProperty(field.key, it) }
+        } else if (field.type == FIELD_BOOL) {
+            // The engine wants a boolean, and an absent one is off.
+            output.remove(field.key)
+            if (text == "true") output.addProperty(field.key, true)
         } else if (field.key == "name" && text.isEmpty()) {
             output.remove("name")
         } else {

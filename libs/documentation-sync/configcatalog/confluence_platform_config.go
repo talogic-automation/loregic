@@ -82,6 +82,10 @@ func confluencePlatform() Platform {
 				PatternHelp: "Use a CSS length such as 800px, 50% or min(800px, 100%).",
 			},
 			{
+				Key: "prune", Label: "Trash pages whose file is gone", Type: FieldBool, Default: "false", Advanced: true,
+				Help: "On a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off: they are only reported. Pages a person made are never touched.",
+			},
+			{
 				Key: "titleCollision", Label: "Title already exists", Type: FieldChoice, Default: "fail", Advanced: true,
 				Help: "What to do when an unsynced file's title already exists on the platform.",
 				Choices: []Choice{
