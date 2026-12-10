@@ -77,11 +77,13 @@ func PlanSync(ctx context.Context, platform platformport.DocumentationPlatform, 
 		ctx: ctx, platform: platform, input: input, titles: titles,
 		space:     platformport.SpaceRef{ID: input.SpaceID, Key: input.Output.Space},
 		pageIDs:   map[documentdiscovery.DocumentPath]string{},
-		marked:    map[string]bool{},
-		annotated: map[string]bool{},
+		marked:      map[string]bool{},
+		annotated:   map[string]bool{},
+		markedPages: map[string]platformport.RemotePage{},
 	}
 	for _, page := range marked {
 		run.marked[page.ID] = true
+		run.markedPages[page.ID] = page
 	}
 	input.Tree.Walk(func(node *documenttree.TreeNode, _ int) {
 		if annotation := node.Document.Annotation; annotation != nil && annotation.PageID != "" && sameTarget(annotation, input.Output) {
@@ -151,6 +153,9 @@ type planner struct {
 	// marked are the pages the sync marked under the parent; annotated are those an
 	// annotation in the workspace points at.
 	marked, annotated map[string]bool
+	// markedPages are the marked pages as the one search returned them, by id, so an
+	// annotated page found there needs no request of its own.
+	markedPages map[string]platformport.RemotePage
 	// lookups are the platform's answers per document, fetched before the walk.
 	lookups map[documentdiscovery.DocumentPath]*remoteLookup
 }

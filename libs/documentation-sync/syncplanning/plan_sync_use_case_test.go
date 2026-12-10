@@ -142,6 +142,44 @@ func TestAnUntouchedWorkspaceIsUnchanged(t *testing.T) {
 	)
 }
 
+// lookups plans and returns the per-page requests the plan made: GetPage and FindPagesByTitle.
+func lookups(t *testing.T, w world, files map[string]string, scope ...documentdiscovery.DocumentPath) (SyncPlan, []string) {
+	t.Helper()
+	before := len(w.platform.Calls())
+	got := plan(t, w, files, scope...)
+	var made []string
+	for _, call := range w.platform.Calls()[before:] {
+		if strings.HasPrefix(call, "GetPage ") || strings.HasPrefix(call, "FindPagesByTitle ") {
+			made = append(made, call)
+		}
+	}
+
+	return got, made
+}
+
+func TestAPageTheMarkedSearchReturnedAtItsVersionIsNotFetchedAgain(t *testing.T) {
+	w, files, ids := steady(t)
+	if _, made := lookups(t, w, files); len(made) != 0 {
+		t.Fatalf("a synced workspace planned with per-page requests: %q", made)
+	}
+
+	w.platform.EditRemotely(ids["readme.guide.md"])
+	if _, made := lookups(t, w, files); !reflect.DeepEqual(made, []string{"GetPage " + ids["readme.guide.md"]}) {
+		t.Fatalf("only the page at another version is read on its own, got %q", made)
+	}
+}
+
+func TestAScopedPlanLooksUpOnlyTheScopedFileAndItsAncestors(t *testing.T) {
+	w, files, _ := steady(t)
+	files["other.md"] = "# Other\n"
+	files["readme.new.md"] = "# New\n"
+	got, made := lookups(t, w, files, "readme.new.md")
+	if !reflect.DeepEqual(made, []string{"FindPagesByTitle ENG ENG: New"}) {
+		t.Fatalf("a scoped plan asked about other files: %q", made)
+	}
+	expect(t, got, `create readme.new.md "ENG: New" parent=README.md`)
+}
+
 func TestEditingOneFileUpdatesExactlyOnePage(t *testing.T) {
 	w, files, ids := steady(t)
 	files["readme.guide.md"] = annotated(ids["readme.guide.md"], 1, "# Guide\n", "") + "New paragraph.\n"
